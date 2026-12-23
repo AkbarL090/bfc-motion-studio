@@ -44,6 +44,7 @@ Gunakan lingkungan terpisah bila perlu. Pasang dependensi inti, lalu jalankan `p
 
 | Gejala | Pemeriksaan |
 |---|---|
+| Qt gagal setelah memakai PyQt5 dari pip | Buat lingkungan baru dengan Python sistem dan opsi --system-site-packages sesuai README. Gunakan paket python3-pyqt5 dari apt. |
 | Qt gagal memuat xcb | Jalankan pada sesi desktop lokal. Pastikan paket sistem di README terpasang dan terminal memiliki akses ke display. |
 | Tampilan OpenGL kosong | Periksa driver grafis. Coba `LIBGL_ALWAYS_SOFTWARE=1 bash run_studio.sh` jika Mesa tersedia. |
 | ModuleNotFoundError | Pastikan perintah instalasi menggunakan Python dari .venv. |

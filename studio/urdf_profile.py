@@ -141,8 +141,11 @@ class UrdfProfile:
         origin[2] = -low[2]
         scene = mujoco.MjSpec.from_file(str(Path(__file__).with_name('climbing_wall.xml')))
         robot = mujoco.MjSpec.from_string(self.xml, assets=self.assets)
-        scene.attach(robot, prefix='', frame=scene.worldbody.add_frame(pos=origin))
-        return scene.compile()
+        scene.attach(robot, prefix='urdf_', frame=scene.worldbody.add_frame(pos=origin))
+        model = scene.compile()
+        if any(model.joint("urdf_" + name).qposadr[0] != addr for name, addr in self.address.items()):
+            raise ValueError("Urutan sendi URDF berubah setelah menambahkan arena.")
+        return model
 
     def apply(self, data, angles):
         values = {**self.neutral, **angles}

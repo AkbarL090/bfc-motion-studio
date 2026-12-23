@@ -9,10 +9,10 @@ I built this desktop editor to iterate on humanoid poses while working with Bare
 ## Run on Ubuntu with Python 3.12
 
 ```bash
-sudo apt install git python3-venv libgl1 libegl1 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-cursor0
+sudo apt install git python3-venv python3-pyqt5 libgl1 libegl1 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-cursor0
 git clone https://github.com/AkbarL090/bfc-motion-studio.git
 cd bfc-motion-studio
-python3 -m venv .venv
+/usr/bin/python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 bash run_studio.sh

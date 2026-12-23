@@ -16,20 +16,20 @@ Studio menempatkan simulasi di sebelah kontrol sendi. Timeline menyimpan setiap 
 
 ## Mulai di Ubuntu
 
-Gunakan Python 3.12 dan desktop dengan OpenGL. Jalankan dari terminal biasa.
+Gunakan Python 3.12 dari Ubuntu, PyQt5 dari apt dan desktop dengan OpenGL. Jalankan dari terminal biasa.
 
 ```bash
 sudo apt update
-sudo apt install git python3-venv libgl1 libegl1 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-cursor0
+sudo apt install git python3-venv python3-pyqt5 libgl1 libegl1 libxkbcommon-x11-0 libxcb-xinerama0 libxcb-cursor0
 git clone https://github.com/AkbarL090/bfc-motion-studio.git
 cd bfc-motion-studio
-python3 -m venv .venv
+/usr/bin/python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 bash run_studio.sh
 ```
 
-Jika memakai ZIP, ekstrak dan buka terminal di folder yang berisi `requirements.txt`. Lanjutkan dari langkah `python3 -m venv .venv`. Untuk sesi berikutnya cukup jalankan `bash run_studio.sh`.
+Jika memakai ZIP, ekstrak dan buka terminal di folder yang berisi `requirements.txt`. Lanjutkan dari langkah `/usr/bin/python3 -m venv --system-site-packages .venv`. Untuk sesi berikutnya cukup jalankan `bash run_studio.sh`.
 
 ### Demo pertama dalam empat pose
 

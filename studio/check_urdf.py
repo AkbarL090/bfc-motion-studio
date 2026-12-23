@@ -56,7 +56,7 @@ with TemporaryDirectory() as tmp, patch.object(QMessageBox, 'information'), \
     child.scene_combo.setCurrentText("Rock Climbing")
     assert child.model.geom("rc_wall").id >= 0
     child.joint_spinboxes['wheel'].setValue(30)
-    assert math.isclose(child.data.joint('wheel').qpos[0], math.pi/6)
+    assert math.isclose(child.data.joint('urdf_wheel').qpos[0], math.pi/6)
     child.scene_combo.setCurrentText("Robot saja")
     assert child.model is child.profile.model
     child._add_current_as_keyframe()
