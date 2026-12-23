@@ -1,0 +1,10 @@
+<mujocoinclude>
+  <statistic extent="5" center="0 0 .8" />
+  <visual>
+    <map znear=".004" zfar="12" />
+    <quality shadowsize="2048" />
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1=".015 .025 .055" rgb2=".115 .18 .25" width="512" height="3072" />
+  </asset>
+</mujocoinclude>

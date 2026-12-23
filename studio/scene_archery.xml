@@ -1,0 +1,58 @@
+<mujoco model="bfc_archery_arena">
+  <compiler angle="radian" discardvisual="false" />
+  <option timestep="0.002" iterations="50" solver="PGS" gravity="0 0 -9.81" />
+
+  <!-- Humanoid demo -->
+  <include file="humanoid.xml" />
+
+  <asset>
+    <texture name="turf" type="2d" file="turf.png" />
+    <material name="court" emission=".32" texture="turf" texuniform="true" texrepeat="1 1" specular="0" />
+    <material name="line" emission=".35" rgba="0.96 0.98 0.94 1" specular="0" />
+    <material name="target_yellow" rgba="0.95 1.00 0.05 1.0" />
+    <material name="target_red"    rgba="1.00 0.15 0.15 1.0" />
+    <material name="target_blue"   rgba="0.04 0.38 0.74 1.0" />
+    <material name="target_white"  rgba="0.95 0.95 0.95 1.0" />
+    <material name="pole_mat"      rgba="0.25 0.30 0.35 1.0" />
+  </asset>
+
+  <worldbody>
+    <light directional="true" diffuse=".6 .6 .6" specular=".2 .2 .2" pos="2 1 4" dir="-1 -0.5 -2" />
+
+    <!-- A-1. The open end of the U faces the rear edge as in the diagram. -->
+    <geom name="court" type="box" pos="1.35 0 -.004" size="2 1.5 .0042" material="court" contype="0" conaffinity="0" />
+    <body name="start_zone" pos=".35 0 .0006">
+      <geom name="front_line" type="box" size=".016 .516 .0002" material="line" contype="0" conaffinity="0" />
+      <geom name="left_line" type="box" pos="-.468 .50 0" size=".452 .016 .0002" material="line" contype="0" conaffinity="0" />
+      <geom name="right_line" type="box" pos="-.468 -.50 0" size=".452 .016 .0002" material="line" contype="0" conaffinity="0" />
+    </body>
+
+    <body name="archery_stand" pos="3.404 0 0">
+      <!-- Rangka Tiang Vertikal Penyangga Motor (Slotted Frame Stand) -->
+      <geom name="stand_base" type="box" size="0.25 0.25 0.01" pos="0 0 0.01" material="pole_mat" contype="1" conaffinity="1" />
+      <geom name="stand_mast" type="box" size="0.025 0.025 0.50" pos="0 0 0.50" material="pole_mat" contype="1" conaffinity="1" />
+      <geom name="stand_brace1" type="cylinder" fromto="-0.20 0 0 0 0 0.45" size="0.015" material="pole_mat" contype="1" conaffinity="1" />
+      <geom name="stand_brace2" type="cylinder" fromto="0 -0.20 0 0 0 0.45" size="0.015" material="pole_mat" contype="1" conaffinity="1" />
+
+      <!-- Rumah Motor / Poros Utama (Pivot Hub di ketinggian 1.00m) -->
+      <geom name="pivot_motor" type="cylinder" fromto="-0.06 0 1.00 0.02 0 1.00" size="0.045" material="pole_mat" contype="1" conaffinity="1" />
+
+      <!-- Lengan Putar Sasaran (Revolving Arm dengan Hinge Joint) -->
+      <body name="revolving_arm" pos="0 0 1.00">
+        <joint name="target_spin" type="hinge" axis="-1 0 0" damping="0.02" />
+
+        <!-- Batang Lengan Putar (White Lever Arm Bar) -->
+        <geom name="lever_bar" type="box" size="0.015 0.35 0.02" pos="-0.04 0.12 0" material="target_white" contype="1" conaffinity="1" />
+
+        <!-- Pemberat Penyeimbang (Counterweight di sisi berlawanan) -->
+        <geom name="counterweight" type="box" size="0.035 0.045 0.04" pos="-0.04 -0.22 0" rgba="0.3 0.35 0.4 1" contype="1" conaffinity="1" />
+
+        <!-- A-1 Adult. Center height 0.55 to 1.45 m. -->
+        <geom name="target_blue" type="cylinder" fromto="-.050 .45 0 -.048 .45 0" size=".25" material="target_blue" />
+        <geom name="target_yellow" type="cylinder" fromto="-.052 .45 0 -.050 .45 0" size=".15" material="target_yellow" />
+        <geom name="target_red" type="cylinder" fromto="-.054 .45 0 -.052 .45 0" size=".05" material="target_red" />
+      </body>
+    </body>
+  </worldbody>
+  <include file="arena.xml" />
+</mujoco>

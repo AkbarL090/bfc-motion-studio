@@ -1,0 +1,4 @@
+<mujoco model="BFC Rock Climbing">
+  <include file="humanoid.xml"/>
+  <include file="climbing_wall.xml"/>
+</mujoco>

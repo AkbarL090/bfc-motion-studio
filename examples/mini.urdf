@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot name="Mini • 3 channels">
+  <link name="torso">
+    <visual><origin xyz="0 0 .22"/><geometry><box size=".12 .22 .25"/></geometry><material name="slate"><color rgba=".13 .22 .31 1"/></material></visual>
+    <visual><origin xyz="0 0 .055"/><geometry><cylinder radius=".11" length=".11"/></geometry><material name="base"><color rgba=".1 .65 .57 1"/></material></visual>
+  </link>
+  <link name="head">
+    <visual><origin xyz="0 0 .075"/><geometry><sphere radius=".081"/></geometry><material name="shell"><color rgba=".8 .9 .98 1"/></material></visual>
+    <visual><origin xyz=".073 0 .075"/><geometry><box size=".03 .09 .045"/></geometry><material name="slate"/></visual>
+  </link>
+  <link name="arm">
+    <visual><origin xyz="0 0 -.09"/><geometry><box size=".06 .06 .19"/></geometry><material name="shell"/></visual>
+  </link>
+  <link name="forearm">
+    <visual><origin xyz="0 0 -.065"/><geometry><box size=".052 .052 .16"/></geometry><material name="base"/></visual>
+  </link>
+  <joint name="neck" type="continuous"><parent link="torso"/><child link="head"/><origin xyz="0 0 .35"/><axis xyz="0 0 1"/></joint>
+  <joint name="shoulder" type="revolute"><parent link="torso"/><child link="arm"/><origin xyz="0 -.15 .31"/><axis xyz="0 1 0"/><limit lower="-2.7" upper="1" effort="2" velocity="2"/></joint>
+  <joint name="elbow" type="revolute"><parent link="arm"/><child link="forearm"/><origin xyz="0 0 -.19"/><axis xyz="0 1 0"/><limit lower="-2.4" upper="0" effort="2" velocity="2"/></joint>
+</robot>

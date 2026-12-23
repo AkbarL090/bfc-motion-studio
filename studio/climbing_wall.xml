@@ -1,0 +1,256 @@
+<mujoco model="HuroCup Rock Climbing">
+  <visual><rgba haze=".10 .15 .18 1"/></visual>
+  <asset>
+    <texture name="rc_sky" type="skybox" builtin="gradient" rgb1=".025 .04 .065" rgb2=".09 .14 .17" width="256" height="1536"/>
+  </asset>
+  <default>
+    <default class="rc_trim">
+      <geom type="box" contype="0" conaffinity="0" rgba=".12 .17 .20 1"/>
+    </default>
+    <default class="rc_hold">
+      <geom type="box" rgba=".85 .045 .025 1" friction="1 .005 .0001"/>
+    </default>
+  </default>
+  <worldbody>
+    <light directional="true" pos="-1 -1 3" dir="1 .4 -1.5" diffuse=".55 .55 .55" specular=".1 .1 .1"/>
+    <!-- RC-1.0. Two-metre mat. The demo scene provides the contact plane. -->
+    <frame childclass="rc_trim">
+      <geom name="court" pos="-.4 0 -.005" size="1 1 .0051" rgba=".095 .245 .24 1"/>
+      <replicate count="2" offset="0 1.96 0">
+        <geom pos="-.4 -.98 .0003" size=".985 .005 .0001" rgba=".8 .88 .85 1"/>
+      </replicate>
+      <replicate count="2" offset="1.96 0 0">
+        <geom pos="-1.38 0 .0003" size=".005 .985 .0001" rgba=".8 .88 .85 1"/>
+      </replicate>
+      <geom name="rc_start" group="4" pos="0 0 .0004" size=".006 .34 .0001" rgba="1 .73 .20 1"/>
+      <replicate count="2" offset="0 .94 0">
+        <geom pos=".526 -.47 .90" size=".03 .02 .9"/>
+        <geom pos=".51 -.47 .02" size=".085 .03 .02"/>
+      </replicate>
+      <replicate count="2" offset="0 0 .6">
+        <geom pos=".4995 0 .6" size=".0006 .45 .001" rgba=".4 .38 .34 1"/>
+      </replicate>
+      <replicate count="10" offset="0 .09 0">
+        <replicate count="20" offset="0 0 .09">
+          <geom type="cylinder" pos=".499  -.405 .045" quat=".707107 0 .707107 0" size=".003 .0005" rgba=".36 .32 .28 1"/>
+        </replicate>
+      </replicate>
+    </frame>
+    <!-- RC-1.2 to RC-1.5. Front face x=.50. Fixed practice layout. -->
+    <geom name="rc_wall" type="box" pos=".52 0 .90" size=".02 .45 .90" rgba=".80 .74 .64 1"/>
+    <frame childclass="rc_hold">
+      <frame pos=".50 -0.25 0.10">
+        <geom name="rc_hold_0_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.10 0.10">
+        <geom name="rc_hold_0_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.08 0.10">
+        <geom name="rc_hold_0_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.24 0.10">
+        <geom name="rc_hold_0_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.31 0.25">
+        <geom name="rc_hold_1_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.15 0.25">
+        <geom name="rc_hold_1_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.03 0.25">
+        <geom name="rc_hold_1_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.20 0.25">
+        <geom name="rc_hold_1_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.35 0.25">
+        <geom name="rc_hold_1_4" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.28 0.42">
+        <geom name="rc_hold_2_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.10 0.42">
+        <geom name="rc_hold_2_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.06 0.42">
+        <geom name="rc_hold_2_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.24 0.42">
+        <geom name="rc_hold_2_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.34 0.55">
+        <geom name="rc_hold_3_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.18 0.55">
+        <geom name="rc_hold_3_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.01 0.55">
+        <geom name="rc_hold_3_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.17 0.55">
+        <geom name="rc_hold_3_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.32 0.55">
+        <geom name="rc_hold_3_4" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.30 0.71">
+        <geom name="rc_hold_4_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.14 0.71">
+        <geom name="rc_hold_4_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.04 0.71">
+        <geom name="rc_hold_4_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.21 0.71">
+        <geom name="rc_hold_4_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.37 0.71">
+        <geom name="rc_hold_4_4" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.24 0.85">
+        <geom name="rc_hold_5_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.08 0.85">
+        <geom name="rc_hold_5_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.09 0.85">
+        <geom name="rc_hold_5_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.27 0.85">
+        <geom name="rc_hold_5_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.29 1.02">
+        <geom name="rc_hold_6_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.11 1.02">
+        <geom name="rc_hold_6_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.06 1.02">
+        <geom name="rc_hold_6_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.22 1.02">
+        <geom name="rc_hold_6_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.35 1.17">
+        <geom name="rc_hold_7_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.18 1.17">
+        <geom name="rc_hold_7_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.00 1.17">
+        <geom name="rc_hold_7_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.17 1.17">
+        <geom name="rc_hold_7_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.33 1.17">
+        <geom name="rc_hold_7_4" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.30 1.31">
+        <geom name="rc_hold_8_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.12 1.31">
+        <geom name="rc_hold_8_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.05 1.31">
+        <geom name="rc_hold_8_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.22 1.31">
+        <geom name="rc_hold_8_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.25 1.47">
+        <geom name="rc_hold_9_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.08 1.47">
+        <geom name="rc_hold_9_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.10 1.47">
+        <geom name="rc_hold_9_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.28 1.47">
+        <geom name="rc_hold_9_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.32 1.60">
+        <geom name="rc_hold_10_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.16 1.60">
+        <geom name="rc_hold_10_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.02 1.60">
+        <geom name="rc_hold_10_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.20 1.60">
+        <geom name="rc_hold_10_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.36 1.60">
+        <geom name="rc_hold_10_4" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.27 1.75">
+        <geom name="rc_hold_11_0" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 -0.11 1.75">
+        <geom name="rc_hold_11_1" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.06 1.75">
+        <geom name="rc_hold_11_2" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+      <frame pos=".50 0.23 1.75">
+        <geom name="rc_hold_11_3" pos="-.02 0 -.004" size=".02 .02 .006"/>
+        <geom pos="-.036 0 .006" size=".004 .02 .004"/>
+      </frame>
+    </frame>
+  </worldbody>
+</mujoco>

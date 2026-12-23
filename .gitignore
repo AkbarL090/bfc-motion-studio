@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+MUJOCO_LOG.TXT
+*.pt
+*.onnx
+*.engine
+*.stl
+*.STL
+*.msh
+.env*
+.idea/
+.vscode/

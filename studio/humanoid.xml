@@ -1,0 +1,143 @@
+<mujoco model="BFC Demo">
+  <compiler angle="radian" autolimits="true" />
+  <option integrator="implicitfast" />
+  <asset>
+    <material name="shell" rgba=".86 .91 .94 1" specular=".32" />
+    <material name="joint" rgba=".08 .12 .18 1" specular=".32" />
+    <material name="accent" rgba=".015 .68 .55 1" specular=".32" />
+    <material name="visor" rgba=".012 .034 .062 1" specular=".32" />
+  </asset>
+  <worldbody>
+    <light pos="0 -1 3" dir="0 0 -1" />
+    <geom name="floor" type="plane" size="0 0 .1" rgba=".085 .12 .17 1" />
+    <body name="base_link" pos="0 0 .5">
+      <freejoint name="root" />
+      <geom type="box" pos="0 0 .15" size=".064 .096 .105" material="shell" mass="1.1" contype="2" conaffinity="1" />
+      <geom type="box" pos="0 0 .035" size=".054 .083 .039" material="joint" mass=".45" contype="2" conaffinity="1" />
+      <geom type="box" pos=".065 0 .19" size=".004 .074 .015" material="accent" mass=".01" contype="2" conaffinity="1" />
+      <geom type="box" pos=".065 0 .108" size=".003 .039 .022" material="joint" mass=".01" contype="2" conaffinity="1" />
+      <body name="head_yaw" pos="0 0 .272">
+        <joint name="head_yaw" axis="0 0 1" range="-3.142 3.142" damping=".6" armature=".008" />
+        <geom type="cylinder" pos="0 0 0" size=".03 .026" material="joint" mass=".08" contype="2" conaffinity="1" />
+        <body name="head_pitch" pos="0 0 .032">
+          <joint name="head_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+          <geom type="ellipsoid" pos="0 0 .028" size=".062 .076 .067" material="shell" mass=".2" contype="2" conaffinity="1" />
+          <geom type="box" pos=".049 0 .031" size=".012 .062 .027" material="visor" mass=".02" contype="2" conaffinity="1" />
+          <geom type="sphere" pos=".061 .026 .032" size=".009" material="accent" mass=".001" contype="2" conaffinity="1" />
+          <geom type="sphere" pos=".061 -.026 .032" size=".009" material="accent" mass=".001" contype="2" conaffinity="1" />
+          <camera name="robot_pov" pos=".075 0 .03" xyaxes="0 -1 0 0 0 1" fovy="54" resolution="1280 720" />
+        </body>
+      </body>
+      <body name="right_shoulder_pitch" pos="0 -0.13 .222">
+        <joint name="right_shoulder_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+        <geom type="sphere" pos="0 0 0" size=".043" material="joint" mass=".08" contype="2" conaffinity="1" />
+        <body name="right_shoulder_roll" pos="0 0 0">
+          <joint name="right_shoulder_roll" axis="1 0 0" range="-3.142 3.142" damping=".6" armature=".008" />
+          <geom type="capsule" pos="0 0 -.092" size=".032 .057" material="shell" mass=".16" contype="2" conaffinity="1" />
+          <body name="right_elbow_pitch" pos="0 0 -.19">
+            <joint name="right_elbow_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+            <geom type="sphere" pos="0 0 0" size=".035" material="joint" mass=".08" contype="2" conaffinity="1" />
+            <geom type="capsule" pos="0 0 -.086" size=".029 .058" material="shell" mass=".13" contype="2" conaffinity="1" />
+            <geom type="box" pos="0 0 -.195" size=".032 .025 .046" material="accent" mass=".08" contype="2" conaffinity="1" />
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_yaw" pos="0 -0.068 0">
+        <joint name="right_hip_yaw" axis="0 0 1" range="-3.142 3.142" damping=".6" armature=".008" />
+        <geom type="sphere" pos="0 0 0" size=".037" material="joint" mass=".08" contype="2" conaffinity="1" />
+        <body name="right_hip_roll" pos="0 0 -.024">
+          <joint name="right_hip_roll" axis="1 0 0" range="-3.142 3.142" damping=".6" armature=".008" />
+          <geom type="sphere" pos="0 0 0" size=".037" material="joint" mass=".08" contype="2" conaffinity="1" />
+          <body name="right_hip_pitch" pos="0 0 0">
+            <joint name="right_hip_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+            <geom type="capsule" pos="0 0 -.102" size=".043 .061" material="shell" mass=".30" contype="2" conaffinity="1" />
+            <body name="right_knee_return" pos="0 0 -.204">
+              <joint name="right_knee_return" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+              <geom type="sphere" pos="0 0 0" size=".042" material="joint" mass=".08" contype="2" conaffinity="1" />
+              <body name="right_ankle_pitch" pos="0 0 -.024">
+                <joint name="right_ankle_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+                <geom type="capsule" pos="0 0 -.10" size=".036 .068" material="shell" mass=".25" contype="2" conaffinity="1" />
+                <body name="right_ankle_return" pos="0 0 -.2">
+                  <joint name="right_ankle_return" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+                  <geom type="sphere" pos="0 0 0" size=".037" material="joint" mass=".08" contype="2" conaffinity="1" />
+                  <body name="right_ankle_roll" pos="0 0 0">
+                    <joint name="right_ankle_roll" axis="1 0 0" range="-3.142 3.142" damping=".6" armature=".008" />
+                    <geom type="box" pos=".032 0 -.038" size=".104 .052 .014" material="accent" mass=".19" contype="2" conaffinity="1" name="right_sole" friction="1 .005 .0001" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="left_shoulder_pitch" pos="0 0.13 .222">
+        <joint name="left_shoulder_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+        <geom type="sphere" pos="0 0 0" size=".043" material="joint" mass=".08" contype="2" conaffinity="1" />
+        <body name="left_shoulder_roll" pos="0 0 0">
+          <joint name="left_shoulder_roll" axis="1 0 0" range="-3.142 3.142" damping=".6" armature=".008" />
+          <geom type="capsule" pos="0 0 -.092" size=".032 .057" material="shell" mass=".16" contype="2" conaffinity="1" />
+          <body name="left_elbow_pitch" pos="0 0 -.19">
+            <joint name="left_elbow_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+            <geom type="sphere" pos="0 0 0" size=".035" material="joint" mass=".08" contype="2" conaffinity="1" />
+            <geom type="capsule" pos="0 0 -.086" size=".029 .058" material="shell" mass=".13" contype="2" conaffinity="1" />
+            <geom type="box" pos="0 0 -.195" size=".032 .025 .046" material="accent" mass=".08" contype="2" conaffinity="1" />
+          </body>
+        </body>
+      </body>
+      <body name="left_hip_yaw" pos="0 0.068 0">
+        <joint name="left_hip_yaw" axis="0 0 1" range="-3.142 3.142" damping=".6" armature=".008" />
+        <geom type="sphere" pos="0 0 0" size=".037" material="joint" mass=".08" contype="2" conaffinity="1" />
+        <body name="left_hip_roll" pos="0 0 -.024">
+          <joint name="left_hip_roll" axis="1 0 0" range="-3.142 3.142" damping=".6" armature=".008" />
+          <geom type="sphere" pos="0 0 0" size=".037" material="joint" mass=".08" contype="2" conaffinity="1" />
+          <body name="left_hip_pitch" pos="0 0 0">
+            <joint name="left_hip_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+            <geom type="capsule" pos="0 0 -.102" size=".043 .061" material="shell" mass=".30" contype="2" conaffinity="1" />
+            <body name="left_knee_return" pos="0 0 -.204">
+              <joint name="left_knee_return" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+              <geom type="sphere" pos="0 0 0" size=".042" material="joint" mass=".08" contype="2" conaffinity="1" />
+              <body name="left_ankle_pitch" pos="0 0 -.024">
+                <joint name="left_ankle_pitch" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+                <geom type="capsule" pos="0 0 -.10" size=".036 .068" material="shell" mass=".25" contype="2" conaffinity="1" />
+                <body name="left_ankle_return" pos="0 0 -.2">
+                  <joint name="left_ankle_return" axis="0 1 0" range="-3.142 3.142" damping=".6" armature=".008" />
+                  <geom type="sphere" pos="0 0 0" size=".037" material="joint" mass=".08" contype="2" conaffinity="1" />
+                  <body name="left_ankle_roll" pos="0 0 0">
+                    <joint name="left_ankle_roll" axis="1 0 0" range="-3.142 3.142" damping=".6" armature=".008" />
+                    <geom type="box" pos=".032 0 -.038" size=".104 .052 .014" material="accent" mass=".19" contype="2" conaffinity="1" name="left_sole" friction="1 .005 .0001" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="right_knee_return" joint2="right_hip_pitch" polycoef="0 -1 0 0 0" solref=".004 1" />
+    <joint joint1="right_ankle_return" joint2="right_ankle_pitch" polycoef="0 -1 0 0 0" solref=".004 1" />
+    <joint joint1="left_knee_return" joint2="left_hip_pitch" polycoef="0 -1 0 0 0" solref=".004 1" />
+    <joint joint1="left_ankle_return" joint2="left_ankle_pitch" polycoef="0 -1 0 0 0" solref=".004 1" />
+  </equality>
+  <actuator>
+    <position name="head_yaw" joint="head_yaw" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="head_pitch" joint="head_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_shoulder_pitch" joint="right_shoulder_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_shoulder_roll" joint="right_shoulder_roll" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_elbow_pitch" joint="right_elbow_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_hip_yaw" joint="right_hip_yaw" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_hip_roll" joint="right_hip_roll" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_hip_pitch" joint="right_hip_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_ankle_pitch" joint="right_ankle_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_ankle_roll" joint="right_ankle_roll" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_shoulder_pitch" joint="left_shoulder_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_shoulder_roll" joint="left_shoulder_roll" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_elbow_pitch" joint="left_elbow_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_hip_yaw" joint="left_hip_yaw" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_hip_roll" joint="left_hip_roll" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_hip_pitch" joint="left_hip_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_ankle_pitch" joint="left_ankle_pitch" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_ankle_roll" joint="left_ankle_roll" kp="160" kv="5" forcelimited="true" forcerange="-12 12" />
+  </actuator>
+</mujoco>

@@ -1,0 +1,24 @@
+QWidget {background:#202328; color:#e4e7eb; font:13px "DejaVu Sans";}
+QLabel#title {font-size:15px; font-weight:bold;}
+QLabel#section {color:#8cd7ca; font-weight:bold; padding:10px 0 4px; border-bottom:1px solid #373d44;}
+QLabel#number {color:#96a1ac; font:12px "DejaVu Sans Mono";}
+QPushButton, QComboBox {border:1px solid #41464e; border-radius:5px; padding:6px 9px; background:#2b3037;}
+QPushButton:hover, QComboBox:hover {background:#383f48;}
+QPushButton:pressed {background:#16191e;}
+QPushButton#primary {background:#80d6c4; border-color:#80d6c4; color:#132725; font-weight:bold;}
+QPushButton#primary:hover {background:#9be9d9;}
+QDoubleSpinBox {background:#171a1e; border:1px solid #373d44; padding:4px; border-radius:4px; font:13px "DejaVu Sans Mono";}
+QDoubleSpinBox:focus, QPushButton:focus {border-color:#80d6c4;}
+QSlider::groove:horizontal {height:4px; background:#424953; border-radius:2px;}
+QSlider::sub-page:horizontal {background:#65ad9f; border-radius:2px;}
+QSlider::handle:horizontal {width:12px; margin:-4px 0; border-radius:6px; background:#c7e4df;}
+QSlider::handle:horizontal:disabled {background:#747d84;}
+QScrollArea, QTableWidget {border:none;}
+QSplitter::handle {background:#111418;}
+QSplitter::handle:hover {background:#65ad9f;}
+QTableWidget {background:#191c20; selection-background-color:#284942; selection-color:#ecfffa;}
+QHeaderView::section {background:#2b3037; color:#bcc5ce; border:none; padding:5px;}
+QStatusBar {color:#9ba6b0; font-size:12px;}
+QScrollBar:vertical {width:10px; background:#202328;}
+QScrollBar::handle:vertical {background:#515961; min-height:20px; border-radius:4px;}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {height:0;}
